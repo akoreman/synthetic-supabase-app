@@ -4,20 +4,39 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
+    "typecheck": "tsc --noEmit",
+    "spec": "blocks-generate-spec",
+    "dev:server": "tsx watch aws-blocks/scripts/server.ts",
     "dev": "vite",
+    "sandbox": "tsx aws-blocks/scripts/sandbox.ts",
+    "sandbox:destroy": "tsx -C cdk aws-blocks/scripts/sandbox-destroy.ts",
+    "sandbox:console": "tsx aws-blocks/scripts/console.ts",
+    "cleanup": "tsx aws-blocks/scripts/cleanup.ts",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "deploy": "tsx aws-blocks/scripts/deploy.ts",
+    "destroy": "tsx aws-blocks/scripts/destroy.ts",
+    "vendorize": "blocks-vendorize"
   },
   "dependencies": {
+    "@aws-blocks/blocks": "*",
     "@supabase/supabase-js": "^2.45.0",
-    "lovable-tagger": "1.0.0",
+    "aws-blocks": "workspace:*",
+    "jose": "^5.2.0",
+    "lovable-tagger": "^1.0.0",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "zod": "^3.22.0"
   },
   "devDependencies": {
+    "@types/node": "^20.0.0",
     "@types/react": "^18.3.3",
     "@types/react-dom": "^18.3.0",
     "@vitejs/plugin-react": "^4.3.1",
+    "aws-cdk-lib": "^2.257.0",
+    "constructs": "^10.6.0",
+    "esbuild": "^0.27.1",
+    "tsx": "^4.7.0",
     "typescript": "^5.5.3",
     "vite": "^5.4.0"
   },

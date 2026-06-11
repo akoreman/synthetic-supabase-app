@@ -1,27 +1,25 @@
 import { useState } from 'react';
-import { supabase } from './lib/supabase';
+import { api } from './integrations/aws-blocks/client';
 
 export default function App() {
   const [greeting, setGreeting] = useState<string | null>(null);
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
 
   async function handleGreet() {
-    const { data, error } = await supabase.functions.invoke('hello-world');
-    if (error) {
-      setGreeting(`Error: ${error.message}`);
-    } else {
+    try {
+      const data = await api.helloWorld();
       setGreeting(data?.message ?? 'No message');
+    } catch (error: any) {
+      setGreeting(`Error: ${error.message}`);
     }
   }
 
   async function handlePayment() {
-    const { data, error } = await supabase.functions.invoke('process-payment', {
-      body: { amount: 1000, currency: 'usd' },
-    });
-    if (error) {
-      setPaymentStatus(`Error: ${error.message}`);
-    } else {
+    try {
+      const data = await api.processPayment(1000, 'usd');
       setPaymentStatus(data?.status ?? 'unknown');
+    } catch (error: any) {
+      setPaymentStatus(`Error: ${error.message}`);
     }
   }
 
