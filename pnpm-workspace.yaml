@@ -1,0 +1,10 @@
+packages:
+  - "aws-blocks"
+
+onlyBuiltDependencies:
+  - '@aws-amplify/hosting'
+  - esbuild
+
+allowBuilds:
+  '@aws-amplify/hosting': true
+  esbuild: true
